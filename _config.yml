@@ -3,11 +3,11 @@ author: Vikash Tiwari
 description: >-
   Notes from a staff engineer on home networking, security and the
   things I build in my spare time.
-url: "https://vikashtiwari.github.io"
+url: "https://tiwarivikash.github.io"
 baseurl: ""
 
 theme: minima
-github_username: vikashtiwari
+github_username: tiwarivikash
 
 markdown: kramdown
 kramdown:
