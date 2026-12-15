@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Organizing and protecting my home network"
+title: "Organizing and protecting my home network with UniFi"
 date: 2026-12-14 09:00:00 -0500
 description: "How I split my house into four UniFi networks (Home, IoT, Cameras, Guest) without breaking Apple Home, AirPlay or the cameras."
 tags: [unifi, home-network, vlan, security, apple-home]
@@ -16,7 +16,18 @@ We had Verizon Fios, with Verizon's router in the garage, where the Fios line co
 
 My first thought was to buy another extender. Then I noticed the builder had already wired the house for access points: a Cat6 cable ran from the ceiling on each floor down to the media box in the garage, right next to the router. So why not put a real access point on the first floor?
 
-That's how I found UniFi. The ceiling had a network cable but no power outlet, so I powered the first access point with a PoE injector, which sends power down the same cable. It worked so well that I added a second one, turned off Wi-Fi on the Verizon router and retired the extender.
+That's how I found UniFi. The ceiling had a network cable but no power outlet, so I powered the first access point with a PoE injector, which sends power down the same cable. I gave it the same Wi-Fi name and password as the Verizon router, so our devices would join whichever one was closer.
+
+The deck finally had good Wi-Fi, but the setup bothered me. To our phones it looked like one network. In reality it was two separate Wi-Fi networks that knew nothing about each other:
+
+- **They could end up fighting over the same channel.** The Verizon router and the access point each picked a channel on their own. When two of them land on the same or an overlapping channel, they have to take turns on the air, and both get slower. Sharing a name and password doesn't cause this. The lack of coordination does.
+- **Moving between them was a hard switch, not a handoff.** Nothing told a phone that a stronger signal was nearby. Phones tend to hang on to the one they're connected to until the signal gets bad, then drop it and join the other. Walking from the garage end of the house to the deck on a video call could freeze it for a moment.
+- **I couldn't see the whole picture.** The UniFi software showed only the devices on its access point, and the Verizon router had its own separate page. When something was slow, I couldn't easily tell which one a device was using.
+- **Every change had to be made twice.** A new password or security setting had to match on both, or devices would treat them as two different networks.
+
+In a house our size none of this was a disaster, but the fix was easy: a second UniFi access point, with Wi-Fi turned off on the Verizon router and the extender retired. With one controller managing both access points, they use channels that don't overlap, share the same settings and help devices move between them as we walk around the house.
+
+I didn't buy a UniFi gateway or Cloud Key at this point, which most guides assume you need. The UniFi controller is just software, and it runs fine on a Mac. I opened it to set up the access points and could close it when I was done. The access points keep their settings and keep working without it. All I lost while it was closed were the live stats and history.
 
 Next came cameras. PoE injectors weren't enough to power everything, so I added a UniFi PoE switch. The last piece, in early December, was a UniFi Cloud Gateway Ultra to replace the Verizon router, and that's what made separate networks possible.
 
