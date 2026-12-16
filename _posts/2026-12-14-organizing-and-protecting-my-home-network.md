@@ -10,18 +10,18 @@ It started with a slow connection on the deck. A year later, the house runs on f
 
 ## A weak signal on the deck
 
-In the fall of 2025 we had Verizon Fios. Verizon's router sat in the garage, where the Fios line comes into the house, and a Verizon extender sat upstairs in a bedroom, linked to the router by a coax cable. Both came free with the plan, with no rental fee, and they covered the whole house well except the deck. Whenever I tried to work out there, the connection crawled.
+In the fall of 2025 we had Verizon Fios. Verizon's router sat in the garage, where the Fios line comes into the house, and a Verizon extender sat upstairs in a bedroom, linked to the router by a coax cable. Both came free with the plan, with no rental fee, and they covered the whole house well except the deck. Whenever I tried to work or join a Zoom call on the deck, the connection crawled.
 
 My first thought was to buy another extender. Then I noticed the builder had already wired the house for access points: a Cat6 cable ran from the ceiling on each floor down to the media box in the garage, right next to the router. So why not put a real access point on the first floor?
 
-That's how I found UniFi. In late November I ordered my first access point. The ceiling had a network cable but no power outlet, so I powered it with a PoE injector, which sends power down the same cable. I gave it the same Wi-Fi name and password as the Verizon router, so our devices would join whichever one was closer.
+That's how I found UniFi. In late November I ordered my first access point. The ceiling had a network cable but no power outlet, so I powered it with a PoE injector in the media box, which sends power up the same cable. I gave it the same Wi-Fi name and password as the Verizon router, so our devices would join whichever one was closer.
 
 I didn't buy a UniFi gateway or Cloud Key, which most guides assume you need. The UniFi controller is just software, and it runs fine on a Mac. I opened it to set up the access point and closed it when I was done. The access point keeps its settings and keeps working without it. All I lost while it was closed were the live stats and history.
 
 The deck finally had good Wi-Fi, but the setup bothered me. To our phones it looked like one network. In reality it was two separate Wi-Fi networks that knew nothing about each other:
 
 - **They could end up fighting over the same channel.** The Verizon router and the access point each picked a channel on their own. When two of them land on the same or an overlapping channel, they have to take turns on the air, and both get slower. Sharing a name and password doesn't cause this. The lack of coordination does.
-- **Moving between them was a hard switch, not a handoff.** Nothing told a phone that a stronger signal was nearby. Phones tend to hang on to the one they're connected to until the signal gets bad, then drop it and join the other. Walking from the garage end of the house to the deck on a video call could freeze it for a moment.
+- **Moving between them was a hard switch, not a handoff.** Nothing told a phone that a stronger signal was nearby. Phones tend to hang on to the one they're connected to until the signal gets bad, then drop it and join the other.
 - **I couldn't see the whole picture.** The UniFi software showed only the devices on its access point, and the Verizon router had its own separate page. When something was slow, I couldn't easily tell which one a device was using.
 - **Every change had to be made twice.** A new password or security setting had to match on both, or devices would treat them as two different networks.
 
@@ -29,15 +29,15 @@ In a house our size none of this was a disaster. But it nagged at me all winter.
 
 ## Making it one Wi-Fi
 
-In March I fixed it. I ordered a second access point for the other floor, along with a UniFi PoE switch for the media box in the garage. Then I turned off Wi-Fi on the Verizon router and retired the extender.
+In March I fixed it. I ordered a second access point for the other floor, along with a UniFi PoE switch for the media box in the garage. Then I turned off Wi-Fi on the Verizon router and retired the extender and the PoE injector.
 
 Now one controller managed both access points. They use channels that don't overlap, share the same settings and help devices move between them as we walk around the house. For the first time, the Wi-Fi felt like one network.
 
 ## Cameras
 
-By summer I wanted cameras: one above the garage looking at the driveway, and one covering the backyard. The wiring took more thought than the cameras did.
+By summer I wanted UniFi cameras: one above the garage looking at the driveway, and one covering the backyard. We already had cameras from another company, but I did not want to pay a subscription for continuous recording.
 
-There was no cable to the spot above the garage, so I hired a contractor to run one from the garage. The backyard was easier. The study room already had a cable from the garage, and the recorder could go there.
+The wiring took more thought than the cameras did. There was no cable to the spot above the garage, so I hired a contractor to run one from the garage. The backyard was easier. The study room already had a cable from the garage, and the recorder could go there.
 
 I had first planned to put the recorder, a UniFi NVR, in the garage media box with everything else. Then I read several articles warning that the NVR could overheat in a garage media box over the summer. So it went into the study room, inside the house. The backyard camera plugs straight into it. The front camera plugs into the switch in the garage instead. That was cheaper than running another cable to the study, and the switch could already power it.
 
@@ -49,7 +49,7 @@ By now the gear was all UniFi, but the network underneath was still the Verizon 
 
 The Verizon router guarded the front door, which means it blocked strangers on the internet. It did nothing about what happened inside. If one cheap smart device got hacked, it could reach my laptop as easily as I can.
 
-So at the end of November I ordered the last piece, a UniFi Cloud Gateway Ultra, to replace the Verizon router. When it arrived in early December, the gateway, the switch, both access points, and the NVR and its cameras were all under one console. I finally had the tools to split the house into separate networks.
+So at the end of November I ordered the last piece, a UniFi Cloud Gateway Ultra, to replace the Verizon router. When it arrived in early December, I moved the network settings from the controller on my Mac to the gateway. How I did that deserves its own post. After that, the gateway, the switch, both access points, and the NVR and its cameras were all under one console, and I finally had the tools to split the house into separate networks.
 
 ## The one rule that shaped everything
 
@@ -84,7 +84,7 @@ The guest network came next, because it was the easiest win, and it meant I coul
 
 Then I created the IoT and Cameras networks and their firewall rules, with nothing in them yet. That let me check the rules before any device depended on them.
 
-With guests on their own network, I could finally change the main Wi-Fi password. Every Apple Home device had to rejoin anyway, so I made sure each one landed on the main network before anything moved to IoT. My Mac mini caused the one surprise here. It rejoined with a new private Wi-Fi address, and UniFi treated it as a brand-new device without its fixed address. I moved the fixed address to the new entry and set Private Wi-Fi Address to Fixed on the Mac.
+With guests on their own network, I could finally change the main Wi-Fi password, which we had shared with visitors in the past. Every Apple Home device had to rejoin anyway, so I made sure each one landed on the main network before anything moved to IoT. My Mac mini caused the one surprise here. It rejoined with a new private Wi-Fi address, and UniFi treated it as a brand-new device without its fixed address. I moved the fixed address to the new entry and set Private Wi-Fi Address to Fixed on the Mac.
 
 The appliances were the easy part. I pointed the existing IoT Wi-Fi name at the new IoT network, and because the name and password didn't change, they reconnected by themselves, with no re-pairing.
 
@@ -98,7 +98,7 @@ Keeping the smart lights and plugs on my main network bothered me a little. They
 
 My first idea was an alert instead of a block: tell me if they reach the internet. That doesn't work, because these devices talk to their cloud constantly. An alert would fire all day.
 
-What tipped it was the plugs' own track record. Mine are TP-Link Tapo, and in 2023 university researchers found four flaws in the Tapo P100 plug that let an attacker impersonate it or replay its commands. TP-Link fixed them about eight weeks after the report ([University of Catania](https://www.dmi.unict.it/giamp/smartbulbscanbehackedtohackintoyourhousehold/)), which is a fair response, but nobody knew the plugs were exposed until researchers went looking. Plenty of smaller brands don't publish security advisories at all. I didn't want my protection to depend on how fast any company finds and patches its bugs.
+What tipped it was the track record of devices like these. For example, in 2023 university researchers found four flaws in the Tapo P100 plug that let an attacker impersonate it or replay its commands. TP-Link fixed them about eight weeks after the report ([University of Catania](https://www.dmi.unict.it/giamp/smartbulbscanbehackedtohackintoyourhousehold/)), which is a fair response, but nobody knew those plugs were exposed until researchers went looking. Plenty of smaller brands don't publish security advisories at all. I didn't want my protection to depend on how fast any company finds and patches its bugs.
 
 So I added one firewall rule that blocks those lights and plugs from the internet entirely. Apple Home still controls them, because that happens locally through the HomePod and Apple TV. The schedules and automations still run too. The only thing I lose is the makers' own apps, and if I ever need a firmware update, I pause the rule for ten minutes.
 
@@ -119,4 +119,3 @@ It isn't a perfect lockdown, and that's on purpose. Apple Home devices share a n
 - Move one group at a time, and give each stage a day or two before the next.
 - Keep the same Wi-Fi name and password when you move the IoT Wi-Fi to its new network. Your appliances will follow without re-pairing.
 - When a device keeps its old address, unplug it. That fixed every stubborn device I had.
-- Write it all down as you go. My notes made this post easy to write.
