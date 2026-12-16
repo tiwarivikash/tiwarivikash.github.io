@@ -35,7 +35,7 @@ Now one controller managed both access points. They use channels that don't over
 
 ## Cameras
 
-By summer I wanted UniFi cameras: one above the garage looking at the driveway, and one covering the backyard. We already had cameras from another company, but I did not want to pay a subscription for continuous recording.
+By summer I wanted better cameras: one above the garage looking at the driveway, and one covering the backyard. Our existing cameras uploaded everything to the the cloud and charged a subscription for continuous recording. I wanted neither. Wired PoE cameras that record to a recorder (an NVR) at home solve both. I looked at Reolink and UniFi and picked UniFi, since the rest of my network already ran on it.
 
 The wiring took more thought than the cameras did. There was no cable to the spot above the garage, so I hired a contractor to run one from the garage. The backyard was easier. The study room already had a cable from the garage, and the recorder could go there.
 
