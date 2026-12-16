@@ -4,4 +4,4 @@ title: About
 permalink: /about/
 ---
 
-I'm Vikash Tiwari, a staff engineer working on API and data security. This is where I write up projects from outside work, starting with my home network.
+Hi, I'm Vikash. I build things, break things, and keep data where it belongs. This is where I write down what I learn along the way.
