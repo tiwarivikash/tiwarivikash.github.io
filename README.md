@@ -1,6 +1,6 @@
-# tiwarivikash.github.io
+# vikashtiwari.com
 
-Source for my blog at https://tiwarivikash.github.io, built by GitHub Pages with Jekyll (minima theme).
+Source for my blog at https://vikashtiwari.com, built by GitHub Pages with Jekyll (minima theme).
 
 ## Writing a new post
 
