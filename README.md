@@ -19,9 +19,12 @@ Commit and push to `main`; the site updates within a minute or two.
 
 ## Previewing locally (optional)
 
-```sh
-bundle install
-bundle exec jekyll serve
-```
+Needs Homebrew's `ruby@3.3` (`brew install ruby@3.3`); the Makefile puts it on `PATH` for you.
 
-Then open http://localhost:4000.
+```sh
+make install   # once, and after Gemfile changes
+make serve     # preview at http://localhost:4000 with live reload
+make drafts    # same, including _drafts/ and future-dated posts
+make check     # production build; fails on any warning or error
+make clean     # remove _site/ and caches
+```
